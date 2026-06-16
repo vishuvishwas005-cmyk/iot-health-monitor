@@ -1,0 +1,486 @@
+/* Core Theme Variables - Modern Premium Light Theme */
+:root {
+  --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #dbe3eb 100%);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: 1px solid rgba(255, 255, 255, 0.6);
+  --card-shadow: 0 12px 32px rgba(142, 156, 173, 0.15);
+  --primary-text: #1e293b;
+  --secondary-text: #64748b;
+  
+  /* Color Codes */
+  --accent-cyan: #06b6d4;
+  --accent-cyan-glow: rgba(6, 182, 212, 0.3);
+  --accent-emerald: #10b981;
+  --accent-emerald-glow: rgba(16, 185, 129, 0.2);
+  --accent-rose: #f43f5e;
+  --accent-rose-glow: rgba(244, 63, 94, 0.4);
+  
+  --transition-speed: 0.3s;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--primary-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  padding: 20px 10px;
+}
+
+/* SOS Flashing Background Overlay */
+#sos-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent-rose);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1000;
+  transition: opacity var(--transition-speed) ease;
+}
+
+/* SOS Flashing Animation when active */
+body.sos-active #sos-overlay {
+  animation: flash-overlay 1s infinite alternate;
+}
+
+@keyframes flash-overlay {
+  0% { opacity: 0; }
+  100% { opacity: 0.25; }
+}
+
+/* App Container */
+.app-container {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  z-index: 10;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-content h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--secondary-text);
+  font-weight: 400;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.status-badge.live {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--accent-emerald);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-emerald);
+}
+
+.status-dot.pulsing {
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.9); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.4; }
+  100% { transform: scale(0.9); opacity: 1; }
+}
+
+/* Grid Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 680px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cards Design (Glassmorphic & Premium White) */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: var(--card-border);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(142, 156, 173, 0.22);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.card-header h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Biometric/IR Card Styles */
+.ir-icon {
+  background: rgba(6, 182, 212, 0.1);
+  color: var(--accent-cyan);
+}
+
+.heart-svg {
+  fill: var(--accent-cyan);
+  transition: transform 0.2s ease;
+}
+
+/* Pulse animation on Heart Icon when receiving data */
+.card.biometric-card.updating .heart-svg {
+  animation: heart-pulse 0.4s ease infinite alternate;
+}
+
+@keyframes heart-pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.25); }
+}
+
+.biometric-value-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.value-display {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+#ir-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 4rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.unit {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--secondary-text);
+}
+
+.sensor-description {
+  font-size: 0.875rem;
+  color: var(--secondary-text);
+  line-height: 1.4;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px var(--accent-cyan-glow);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* SOS Status Card Styles */
+.alert-icon {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--accent-emerald);
+}
+
+#alert-svg {
+  fill: currentColor;
+}
+
+.status-content {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.status-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 16px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  transition: all var(--transition-speed) ease;
+}
+
+.status-box.safe {
+  background: rgba(16, 185, 129, 0.08);
+  color: #065f46;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+/* Alarm State for SOS Card */
+body.sos-active .status-box.alert {
+  background: var(--accent-rose);
+  color: #ffffff;
+  border: 1px solid var(--accent-rose);
+  animation: shake 0.5s ease infinite alternate;
+  box-shadow: 0 8px 24px var(--accent-rose-glow);
+}
+
+body.sos-active .alert-icon {
+  background: rgba(244, 63, 94, 0.2);
+  color: var(--accent-rose);
+  animation: ring-bell 0.5s ease infinite;
+}
+
+@keyframes ring-bell {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(15deg); }
+  50% { transform: rotate(-15deg); }
+  75% { transform: rotate(10deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes shake {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+.status-subtext {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--secondary-text);
+}
+
+.audio-control-container {
+  display: flex;
+  justify-content: center;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition-speed) ease;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+.btn-secondary.active {
+  background: #1e293b;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+
+/* Console Logs Card */
+.logs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.logs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logs-header h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  color: #334155;
+}
+
+.pulse-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--secondary-text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pulse-label::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  animation: pulse-dot 1s infinite;
+}
+
+.logs-container {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  height: 150px;
+  overflow-y: auto;
+  font-family: 'Consolas', 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.log-entry {
+  line-height: 1.4;
+  word-break: break-all;
+  border-left: 3px solid transparent;
+  padding-left: 8px;
+}
+
+.log-entry.system {
+  color: #64748b;
+  border-color: #cbd5e1;
+}
+
+.log-entry.success {
+  color: #15803d;
+  border-color: #22c55e;
+}
+
+.log-entry.danger {
+  color: #be123c;
+  border-color: #f43f5e;
+  font-weight: bold;
+}
+
+/* Simulator Card Styles */
+.simulator-card h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.simulator-card p {
+  font-size: 0.85rem;
+  color: var(--secondary-text);
+  margin-bottom: 16px;
+}
+
+.sim-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-sim {
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  font-size: 0.85rem;
+  padding: 8px 14px;
+}
+
+.btn-sim:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.btn-danger {
+  color: var(--accent-rose);
+  border-color: rgba(244, 63, 94, 0.3);
+}
+
+.btn-danger:hover {
+  background: rgba(244, 63, 94, 0.05);
+  border-color: var(--accent-rose);
+}
+
+/* Footer Credit */
+.app-footer-credit {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--secondary-text);
+  margin-top: 10px;
+}

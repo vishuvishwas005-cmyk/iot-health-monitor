@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT Health Monitoring System</title>
+  <!-- Google Fonts: Outfit (headings) and Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Flashing red overlay when SOS is active -->
+  <div id="sos-overlay"></div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-content">
+        <span class="badge status-badge live" id="connection-status">
+          <span class="status-dot pulsing"></span> Live Connection
+        </span>
+        <h1 id="main-title">IoT Health Monitor</h1>
+        <p class="subtitle">Real-time biometrics & emergency response panel</p>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <!-- Card 1: Heart Rate / IR Sensor Value -->
+      <section class="card biometric-card" id="ir-card">
+        <div class="card-header">
+          <div class="card-icon ir-icon">
+            <!-- Pulsing Heart SVG -->
+            <svg class="heart-svg" viewBox="0 0 24 24" width="24" height="24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <h2>Infrared (IR) Value</h2>
+        </div>
+        <div class="biometric-value-container">
+          <div class="value-display">
+            <span id="ir-value">---</span>
+            <span class="unit">units</span>
+          </div>
+          <div class="sensor-description">
+            <p>Reflects real-time optical data from the MAX30102 sensor.</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="ir-progress" style="width: 0%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 2: SOS Status -->
+      <section class="card status-card" id="sos-card">
+        <div class="card-header">
+          <div class="card-icon alert-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" id="alert-svg">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+          </div>
+          <h2>SOS Status</h2>
+        </div>
+        
+        <div class="status-content">
+          <div id="sos-status-box" class="status-box safe">
+            <span id="sos-emoji">✅</span>
+            <span id="sos-text">SYSTEM SAFE</span>
+          </div>
+          <p class="status-subtext" id="sos-subtext">No emergencies reported.</p>
+        </div>
+
+        <div class="audio-control-container">
+          <button id="audio-toggle-btn" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="16" height="16" style="fill: currentColor; vertical-align: middle; margin-right: 6px;">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+            Enable Siren Audio
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Console log logger preview (perfect for classrooms and students) -->
+    <section class="card logs-card">
+      <div class="logs-header">
+        <h3>System Console Logs (Incoming data stream)</h3>
+        <span class="pulse-label" id="poll-indicator">Polling...</span>
+      </div>
+      <div class="logs-container" id="log-window">
+        <div class="log-entry system">[SYSTEM] Ready to receive telemetry from server...</div>
+      </div>
+    </section>
+
+    <!-- Simulation panel for testing without ESP32 device -->
+    <section class="card simulator-card">
+      <h3>🛠️ Quick Tester (Simulate ESP32 telemetry)</h3>
+      <p>Use these buttons to mock hardware signals directly into the server:</p>
+      <div class="sim-buttons">
+        <button class="btn btn-sim" onclick="simulateTelemetry(12500, false)">Simulate Normal (IR: 12500, SOS: Safe)</button>
+        <button class="btn btn-sim" onclick="simulateTelemetry(15800, true)">Simulate Alert (IR: 15800, SOS: ACTIVE 🚨)</button>
+        <button class="btn btn-sim btn-danger" onclick="simulateTelemetry(0, false)">Reset Telemetry</button>
+      </div>
+    </section>
+
+    <footer class="app-footer-credit">
+      <p>Designed for IoT Learning & Student Projects. Built using raw HTML, CSS, & Javascript.</p>
+    </footer>
+  </div>
+</body>
+</html>
