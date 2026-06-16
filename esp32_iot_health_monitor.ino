@@ -31,10 +31,9 @@
 const char* ssid = "YOUR_WIFI_SSID";
 const char* password = "YOUR_WIFI_PASSWORD";
 
-// 2. Server URL (Replace with your local IP or deployed Replit/Cloud URL)
-// Example Local: "http://192.168.1.100:3000/api/iot/update"
-// Example Cloud: "https://your-project.replit.app/api/iot/update"
-const char* serverUrl = "https://tough-experts-study.loca.lt/api/iot/update";
+// 2. Server URL - PERMANENT Render deployment (works 24/7 worldwide)
+// Dashboard: https://iot-health-monitor-i5pj.onrender.com
+const char* serverUrl = "https://iot-health-monitor-i5pj.onrender.com/api/iot/update";
 
 // 3. Hardware Pin Assignments
 #define SOS_BUTTON_PIN 4  // GPIO 4 connected to one leg of the SOS button. Other leg to GND.
